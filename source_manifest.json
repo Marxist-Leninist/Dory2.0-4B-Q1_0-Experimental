@@ -1,6 +1,6 @@
 {
   "schema": "scagi.dory.quantization-source-manifest.v1",
-  "status": "draft_not_published",
+  "status": "published_experimental_failed_behavior",
   "prepared_date_utc": "2026-12-27",
   "candidate": {
     "filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf.part",
@@ -12,8 +12,9 @@
     "unchanged_fp32_tensors": 306,
     "scale_count": 32144896,
     "whole_file_bits_per_parameter": 1.1528094032575484,
-    "promoted": false,
-    "distribution_filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf"
+    "distribution_filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf",
+    "published_as_experiment": true,
+    "usable_chat_validated": false
   },
   "direct_source": {
     "repo_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
@@ -42,7 +43,8 @@
     ],
     "output_type": "Q1_0",
     "threads": 2,
-    "invocation_scope": "File arguments are identified by the pinned input and candidate hashes; full executable shell command is not present in the supplied raw validation receipt."
+    "invocation_scope": "File arguments are identified by the pinned input and candidate hashes; full executable shell command is not present in the supplied raw validation receipt.",
+    "arguments_note": "The symbolic path arguments identify the exact pinned source and output above. Durable MSI conversion request dory-q1-coop-quantize-20261227-0208 completed with exit code 0 at 2026-12-27T02:06:01.3947Z. No second full build was used."
   },
   "validation": {
     "source": "Windows validation owner completed receipt, observed2026-12-27T02:16:31Z",
@@ -118,18 +120,29 @@
     ]
   },
   "publication": {
-    "performed": false,
+    "performed": true,
+    "quality_status": "experimental_failed_sanity_checks",
     "repository": "ScAGI/Dory2.0-4B-Q1_0-Experimental",
-    "remote_revision": null,
-    "remote_artifact_url": null,
-    "validation_owner": "/root/dory_windows",
-    "publication_owner": "/root",
-    "candidate_quality_status": "experimental_failed_sanity_checks",
-    "next_action": "Parent/Windows owner controls any publication of this explicitly labelled failed-quality experiment; metadata preparation task performs no publication.",
-    "repository_url": "https://huggingface.co/ScAGI/Dory2.0-4B-Q1_0-Experimental",
-    "repository_created_by": "Windows publication owner; metadata-only task independently read back repository state",
-    "repository_head_observed_before_weight_upload": "3939d622372ea9b1681d4d5179ca0521832cdf1c",
-    "repository_public": true,
-    "mcp_write_authority_check": "passed"
+    "remote_revision": "dd641a1c8f415895187211b10af21b3e2b5ebe69",
+    "remote_artifact_url": "https://huggingface.co/ScAGI/Dory2.0-4B-Q1_0-Experimental/resolve/dd641a1c8f415895187211b10af21b3e2b5ebe69/NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf",
+    "hugging_face": {
+      "repository": "ScAGI/Dory2.0-4B-Q1_0-Experimental",
+      "weights_commit": "dd641a1c8f415895187211b10af21b3e2b5ebe69",
+      "published_verified_utc": "2026-12-27T02:49:11Z",
+      "verification": "Pinned-commit LFS size/SHA256 independently read back through public API; complete source and official SDK hashes matched; no full Hub redownload"
+    },
+    "github": {
+      "repository": "Marxist-Leninist/Dory2.0-4B-Q1_0-Experimental",
+      "release_url": "https://github.com/Marxist-Leninist/Dory2.0-4B-Q1_0-Experimental/releases/tag/q1-0-experimental-20261227",
+      "release_tag": "q1-0-experimental-20261227",
+      "release_id": 499095835,
+      "asset_id": 949886988,
+      "asset_bytes": 593149664,
+      "asset_sha256": "b03c508286efd5320f759b9445bffe39c381ac46f994d4285940a17cd83effc2",
+      "published_verified_utc": "2026-12-27T02:35:27Z",
+      "verification": "GitHub release uploaded state, full size and server SHA256 digest; prerelease label retained"
+    },
+    "retention_guarantee_verified": false,
+    "quota_verified": false
   }
 }

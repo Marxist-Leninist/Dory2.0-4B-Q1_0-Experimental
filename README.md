@@ -24,6 +24,15 @@ Prepared 27 December 2026 for the exact artifact identified below. This is an ex
 
 This is a quantization experiment derived from NVIDIA's official BF16 GGUF of NVIDIA-Nemotron-Labs-Dory2.0-4B. The experiment uses Q1_0 for 468 tensors and preserves 306 FP32 tensors. No retraining or quality recovery is claimed. The original NVIDIA model's benchmark scores, context-length validation and capabilities have not been established for this candidate.
 
+## Downloads
+
+The exact experimental file is published on both requested hosts:
+
+- [Hugging Face GGUF at its immutable verified commit](https://huggingface.co/ScAGI/Dory2.0-4B-Q1_0-Experimental/resolve/dd641a1c8f415895187211b10af21b3e2b5ebe69/NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf)
+- [GitHub prerelease, with GGUF, full license and SHA256SUMS](https://github.com/Marxist-Leninist/Dory2.0-4B-Q1_0-Experimental/releases/tag/q1-0-experimental-20261227)
+
+Both hosts report 593,149,664 bytes and SHA-256 `b03c508286efd5320f759b9445bffe39c381ac46f994d4285940a17cd83effc2`. Publication does not change the failed behavior result described above.
+
 ## Candidate identity
 
 | Property | Observed value |
@@ -87,7 +96,7 @@ The existing native build of [shan18/llama.cpp](https://github.com/shan18/llama.
 
 The conversion used the quantizer options `--pure --max-buffer-size 128`, output type `Q1_0`, and two CPU threads. Exact input/output identities and validation provenance are recorded in `source_manifest.json`.
 
-Loading requires a runtime that actually implements this Dory architecture and quantization path. The check used the pinned native fork above. Compatibility with stock llama.cpp, the ordinary LM Studio engine or other interfaces is not implied. No runtime binary is bundled by this draft.
+Loading requires a runtime that actually implements this Dory architecture and quantization path. The check used the pinned native fork above. Compatibility with stock llama.cpp, the ordinary LM Studio engine or other interfaces is not implied. No runtime binary is bundled.
 
 ## Intended use and limitations
 
@@ -99,4 +108,4 @@ Any later quality recovery, different quantization recipe or runtime correction 
 
 NVIDIA's pinned GGUF and BF16 source cards identify the [OpenMDW License Agreement, version 1.1](https://openmdw.ai/license/1-1/) as the governing model license. The agreement permits redistribution subject to its terms, including retaining the agreement and applicable copyright and origin notices. A complete copy is included as `LICENSE.OpenMDW-1.1`; the exact upstream model card is included as `UPSTREAM_MODEL_CARD.md`.
 
-Original model and source GGUF: NVIDIA. Q1_0 conversion experiment: ScAGI workflow using the pinned llama.cpp fork. This draft does not imply NVIDIA endorsement of the conversion or its results. See `ATTRIBUTION.md` and `source_manifest.json` for exact source links and hashes.
+Original model and source GGUF: NVIDIA. Q1_0 conversion experiment: ScAGI workflow using the pinned llama.cpp fork. This publication does not imply NVIDIA endorsement of the conversion or its results. See `ATTRIBUTION.md` and `source_manifest.json` for exact source links and hashes.
