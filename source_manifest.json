@@ -1,0 +1,135 @@
+{
+  "schema": "scagi.dory.quantization-source-manifest.v1",
+  "status": "draft_not_published",
+  "prepared_date_utc": "2026-12-27",
+  "candidate": {
+    "filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf.part",
+    "local_path": "C:\\Users\\Home\\AppData\\Local\\ScAGI\\Dory2-Q1Coop-20261227\\NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf.part",
+    "bytes": 593149664,
+    "sha256": "b03c508286efd5320f759b9445bffe39c381ac46f994d4285940a17cd83effc2",
+    "parameters": 4116202816,
+    "q1_0_tensors": 468,
+    "unchanged_fp32_tensors": 306,
+    "scale_count": 32144896,
+    "whole_file_bits_per_parameter": 1.1528094032575484,
+    "promoted": false,
+    "distribution_filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf"
+  },
+  "direct_source": {
+    "repo_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "revision": "a08b6fd522cfca5b2a5d63cb075073da944125c9",
+    "filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+    "bytes": 8243634912,
+    "sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+    "author": "NVIDIA",
+    "immutable_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/a08b6fd522cfca5b2a5d63cb075073da944125c9/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf"
+  },
+  "upstream_bf16_lineage": {
+    "repo_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "observed_head": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+    "note": "Upstream lineage/model-card reference; direct quantization input is the pinned BF16 GGUF above."
+  },
+  "conversion": {
+    "runtime_repository": "https://github.com/shan18/llama.cpp",
+    "branch": "nemotron-academia",
+    "source_revision": "c7a2009584dce855eb7dece379010e89f1ceb521",
+    "native_build_reused": true,
+    "quantizer_sha256": "c02b53f95c9c54ba1f755e7739404cf51c8ad2f67cc0f5568d38cd014bb11f16",
+    "options": [
+      "--pure",
+      "--max-buffer-size",
+      "128"
+    ],
+    "output_type": "Q1_0",
+    "threads": 2,
+    "invocation_scope": "File arguments are identified by the pinned input and candidate hashes; full executable shell command is not present in the supplied raw validation receipt."
+  },
+  "validation": {
+    "source": "Windows validation owner completed receipt, observed2026-12-27T02:16:31Z",
+    "structural": "passed",
+    "cpu_server_health": "passed",
+    "basic_behavior": {
+      "passed": 0,
+      "total": 3,
+      "max_new_tokens_each": 16,
+      "finish_reason_each": "length",
+      "tasks": [
+        "arithmetic expected42",
+        "conversation memory expectedapricot",
+        "exact word expectedamber"
+      ],
+      "observed": "repetitive nonsensical outputs"
+    },
+    "matched_q4_comparison": {
+      "status": "completed",
+      "q4_passed": 3,
+      "q1_passed": 0,
+      "total_cases": 3,
+      "ranking_index": {
+        "name": "Three-case exact-answer smoke correctness",
+        "formula": "100 * exact_answer_passes / 3",
+        "ranked": [
+          {
+            "rank": 1,
+            "variant": "Q4_K_M",
+            "index": 100,
+            "passed": 3,
+            "total": 3
+          },
+          {
+            "rank": 2,
+            "variant": "Q1_0",
+            "index": 0,
+            "passed": 0,
+            "total": 3
+          }
+        ],
+        "scope": "Three synthetic sanity checks only; not a general intelligence benchmark, quality benchmark, or performance comparison."
+      }
+    },
+    "quality_gate": "failed",
+    "general_quality_retention": "not established",
+    "gpu_inference": "not established",
+    "long_context": "not established",
+    "raw_receipt_path": "validation_receipt.json",
+    "raw_receipt_sha256": "36b68017eaf40881c3b040b4d614fd274a9cf2b65177df8b97bc535fffbc06ab",
+    "settings": {
+      "threads": 2,
+      "gpu_layers": 0,
+      "loops": 2,
+      "context": 2048,
+      "max_tokens": 16,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "license": {
+    "name": "OpenMDW License Agreement version1.1",
+    "hf_license_tag": "other",
+    "hf_license_name": "openmdw-1.1",
+    "agreement_file": "LICENSE.OpenMDW-1.1",
+    "agreement_sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df",
+    "agreement_source_url": "https://raw.githubusercontent.com/OpenMDW/OpenMDW/9067ba54b2f84bc9e15a05734f570ec88e9f445d/1.1/LICENSE.OpenMDW-1.1",
+    "source_model_card": "UPSTREAM_MODEL_CARD.md",
+    "source_model_card_sha256": "fdf71d67c6b1e7409eed9fb09a2426666f5cae4034a123ba03ee20275091355d",
+    "distribution_obligations": [
+      "Retain a copy of the agreement.",
+      "Retain applicable copyright notices and other notices of origin."
+    ]
+  },
+  "publication": {
+    "performed": false,
+    "repository": "ScAGI/Dory2.0-4B-Q1_0-Experimental",
+    "remote_revision": null,
+    "remote_artifact_url": null,
+    "validation_owner": "/root/dory_windows",
+    "publication_owner": "/root",
+    "candidate_quality_status": "experimental_failed_sanity_checks",
+    "next_action": "Parent/Windows owner controls any publication of this explicitly labelled failed-quality experiment; metadata preparation task performs no publication.",
+    "repository_url": "https://huggingface.co/ScAGI/Dory2.0-4B-Q1_0-Experimental",
+    "repository_created_by": "Windows publication owner; metadata-only task independently read back repository state",
+    "repository_head_observed_before_weight_upload": "3939d622372ea9b1681d4d5179ca0521832cdf1c",
+    "repository_public": true,
+    "mcp_write_authority_check": "passed"
+  }
+}

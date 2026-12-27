@@ -1,0 +1,192 @@
+{
+  "observed_utc": "2026-12-27T02:16:31Z",
+  "candidate": {
+    "path": "C:\\Users\\Home\\AppData\\Local\\ScAGI\\Dory2-Q1Coop-20261227\\NVIDIA-Nemotron-Labs-Dory2.0-4B-Q1_0.gguf.part",
+    "bytes": 593149664,
+    "sha256": "b03c508286efd5320f759b9445bffe39c381ac46f994d4285940a17cd83effc2"
+  },
+  "structural": {
+    "source_verified_sha_external_receipt": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+    "source_header_sha256": "4db375e5bc9530aef7f6ec15f0942bbbf4a27b62abad8d0a141c9bbaf33f8f05",
+    "output_sha256": "b03c508286efd5320f759b9445bffe39c381ac46f994d4285940a17cd83effc2",
+    "output_bytes": 593149664,
+    "output_header_bytes": 7917024,
+    "output_header_sha256": "dd8ca1394f3466d7660b08a84398d7545eae9c7dfd2ee3cd73cc543ed3f85285",
+    "parameter_count": 4116202816,
+    "q1_tensors": 468,
+    "f32_unchanged_tensors": 306,
+    "q1_scales_checked": 32144896,
+    "effective_file_bpw": 1.1528094032575484,
+    "load_smoke_still_required": true
+  },
+  "load": {
+    "status": "PASS",
+    "endpoint": "127.0.0.1:31897/health",
+    "status_response": "ok",
+    "gpu_layers": 0,
+    "threads": 2,
+    "runtime_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+    "server_sha256": "0fd56cd1c8ffad09b8a61bfadbd42f99754640a345173ccefe7955970d3ac641",
+    "durable_request": "dory-q1-cpu-smoke-20261227-0212"
+  },
+  "behavior": {
+    "q1": {
+      "variant": "Q1_0",
+      "at": "2026-12-27T02:11:08.5201411Z",
+      "threads": 2,
+      "gpu_layers": 0,
+      "loops": 2,
+      "context": 2048,
+      "max_tokens": 16,
+      "seed": 42,
+      "temperature": 0,
+      "cases": [
+        {
+          "id": "arithmetic",
+          "expected": "42",
+          "answer": "rocrocoolsoolsoolsringringringringimensionimensionimensionimensionringringimension",
+          "passed": false,
+          "elapsed_ms": 3565,
+          "finish_reason": "length",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 31,
+            "total_tokens": 47,
+            "prompt_tokens_details": {
+              "cached_tokens": 27
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "conversation_memory",
+          "expected": "apricot",
+          "answer": "dr.Driverrocring dr dr dr dr dr dr dristosring dr dr dr",
+          "passed": false,
+          "elapsed_ms": 3182,
+          "finish_reason": "length",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 52,
+            "total_tokens": 68,
+            "prompt_tokens_details": {
+              "cached_tokens": 48
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "exact_word",
+          "expected": "amber",
+          "answer": "rocoolsoolsoolsoolsoolsoolsrocrocimensionimensionringimensionimensionringimension",
+          "passed": false,
+          "elapsed_ms": 3541,
+          "finish_reason": "length",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 23,
+            "total_tokens": 39,
+            "prompt_tokens_details": {
+              "cached_tokens": 19
+            }
+          },
+          "error": null
+        }
+      ],
+      "passed": 0,
+      "completed_cases": 3,
+      "total": 3
+    },
+    "q4": {
+      "variant": "Q4_K_M",
+      "at": "2026-12-27T02:14:58.5316935Z",
+      "threads": 2,
+      "gpu_layers": 0,
+      "loops": 2,
+      "context": 2048,
+      "max_tokens": 16,
+      "seed": 42,
+      "temperature": 0,
+      "cases": [
+        {
+          "id": "arithmetic",
+          "expected": "42",
+          "answer": "42",
+          "passed": true,
+          "elapsed_ms": 4789,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 31,
+            "total_tokens": 34,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "conversation_memory",
+          "expected": "apricot",
+          "answer": "apricot",
+          "passed": true,
+          "elapsed_ms": 7919,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 52,
+            "total_tokens": 56,
+            "prompt_tokens_details": {
+              "cached_tokens": 5
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "exact_word",
+          "expected": "amber",
+          "answer": "amber",
+          "passed": true,
+          "elapsed_ms": 2614,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 23,
+            "total_tokens": 25,
+            "prompt_tokens_details": {
+              "cached_tokens": 5
+            }
+          },
+          "error": null
+        }
+      ],
+      "passed": 3,
+      "completed_cases": 3,
+      "total": 3
+    },
+    "ranking_index": {
+      "name": "Three-case exact-answer smoke correctness",
+      "formula": "100 * exact_answer_passes / 3",
+      "ranked": [
+        {
+          "rank": 1,
+          "variant": "Q4_K_M",
+          "index": 100,
+          "passed": 3,
+          "total": 3
+        },
+        {
+          "rank": 2,
+          "variant": "Q1_0",
+          "index": 0,
+          "passed": 0,
+          "total": 3
+        }
+      ],
+      "scope": "Three synthetic sanity checks only; not a general intelligence benchmark, quality benchmark, or performance comparison."
+    }
+  },
+  "verdict": "EXPERIMENTAL_FAILED_BEHAVIOR",
+  "warning": "Q1 GGUF structure and CPU loading pass, but all three matched behavioral checks fail with repetitive nonsense. Not recommended for chat, not claimed usable or quality preserving.",
+  "published": false
+}
